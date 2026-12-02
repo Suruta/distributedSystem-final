@@ -1,0 +1,13 @@
+.env
+minio.license
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+
+### Mine ###
+claude.md
