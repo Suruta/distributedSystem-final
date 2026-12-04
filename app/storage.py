@@ -65,8 +65,9 @@ class S3Storage:
             "get_object", Params={"Bucket": self._bucket, "Key": key}, ExpiresIn=self._ttl)
 
     def ping(self) -> bool:
+        """Healthy = reachable AND bucket present (created on demand, so a fresh stack is ready)."""
         try:
-            self._client.head_bucket(Bucket=self._bucket)
+            self._ensure_bucket()
             return True
         except (BotoCoreError, ClientError):
             return False
